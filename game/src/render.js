@@ -115,7 +115,9 @@ function drawShip(ctx, ship, time) {
   ctx.rotate(ship.angle);
   const thrusting = Math.hypot(ship.vx, ship.vy) > 30;
   if (thrusting) {
-    const flick = 14 + Math.random() * 10;
+    // Deterministic flicker from game time (no Math.random): the same
+    // seed and the same moment always render the same flame.
+    const flick = 14 + 8 * Math.abs(Math.sin(time * 23));
     ctx.fillStyle = '#ff9f43';
     ctx.beginPath();
     ctx.moveTo(-14, -5); ctx.lineTo(-14 - flick, 0); ctx.lineTo(-14, 5); ctx.closePath(); ctx.fill();
